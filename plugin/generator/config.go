@@ -16,16 +16,20 @@ import (
 // optional. Generation settings shape the output; runtime settings are written
 // to codemode/config.ts for createCodemode to read.
 type Config struct {
-	Version    string         `yaml:"version"`
-	Include    []string       `yaml:"include"`
-	Exclude    []string       `yaml:"exclude"`
-	Naming     string         `yaml:"naming"`
-	Approval   ApprovalConfig `yaml:"approval"`
-	Discovery  string         `yaml:"discovery"`
-	TypeScript TSConfig       `yaml:"typescript"`
-	Executor   ExecutorConfig `yaml:"executor"`
-	Runtime    RuntimeConfig  `yaml:"runtime"`
-	MCP        MCPConfig      `yaml:"mcp"`
+	Version string   `yaml:"version"`
+	Include []string `yaml:"include"`
+	Exclude []string `yaml:"exclude"`
+	// MethodsDefault is include (every method of a selected service) or
+	// exclude (only methods marked with mcp.v1.tool or listed under methods
+	// with include: true).
+	MethodsDefault string         `yaml:"methods_default"`
+	Naming         string         `yaml:"naming"`
+	Approval       ApprovalConfig `yaml:"approval"`
+	Discovery      string         `yaml:"discovery"`
+	TypeScript     TSConfig       `yaml:"typescript"`
+	Executor       ExecutorConfig `yaml:"executor"`
+	Runtime        RuntimeConfig  `yaml:"runtime"`
+	MCP            MCPConfig      `yaml:"mcp"`
 	// Services and Methods set codemode.v1 options by full name, for protos
 	// that cannot be annotated. They win over annotations.
 	Services map[string]ServiceOverride `yaml:"services"`
@@ -106,6 +110,7 @@ func (c *Config) defaults() error {
 	}
 	for _, err := range []error{
 		def(&c.Naming, "lowerCamel", "lowerCamel", "snake"),
+		def(&c.MethodsDefault, "include", "include", "exclude"),
 		def(&c.Approval.Destructive, "require", "require", "allow"),
 		def(&c.Approval.Elicitation, "require", "require", "allow"),
 		def(&c.Discovery, "progressive", "progressive", "inline"),

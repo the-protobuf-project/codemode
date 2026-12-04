@@ -62,6 +62,7 @@ with the same name wins over the proto's.
 
 ```proto
 option (codemode.v1.method) = {
+  exclude: false                       // hide the method
   approval: APPROVAL_REQUIRED          // or APPROVAL_NONE; default: inferred
   replay: REPLAY_LOG                   // or REPLAY_REEXECUTE; default: inferred
   examples: "const b = await library.getBook({ name });"

@@ -23,6 +23,11 @@
       },
       "description": "Service full-name globs to hide."
     },
+    "methods_default": {
+      "enum": ["include", "exclude"],
+      "default": "include",
+      "description": "include: every method of a selected service. exclude: only methods marked with (mcp.v1.tool) or listed under methods with include: true."
+    },
     "naming": {
       "enum": ["lowerCamel", "snake"],
       "default": "lowerCamel",
@@ -162,6 +167,10 @@
         "type": "object",
         "additionalProperties": false,
         "properties": {
+          "include": {
+            "type": "boolean",
+            "description": "With methods_default: exclude, put the method in the sandbox although it has no (mcp.v1.tool)."
+          },
           "exclude": {
             "type": "boolean",
             "description": "Hide the method from the sandbox."

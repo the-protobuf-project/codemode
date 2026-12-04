@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"github.com/the-protobuf-project/codemode/protobuf/codemodepb"
+	"google.golang.org/protobuf/reflect/protoreflect"
 )
 
 // resolveRevert checks a codemode.v1.method.revert against the service and
@@ -27,6 +28,9 @@ func (cat *Catalog) resolveRevert(svc *Service, m *Method, r *codemodepb.Revert)
 		}
 	}
 	if target == nil {
+		if svc.Proto.Desc.Methods().ByName(protoreflect.Name(r.GetMethod())) != nil {
+			return fmt.Errorf("revert method %s is not in the sandbox; mark it with mcp.v1.tool or include it", r.GetMethod())
+		}
 		return fmt.Errorf("revert method %q is not a unary method of %s", r.GetMethod(), svc.Name)
 	}
 	if target.Streaming != "" {
