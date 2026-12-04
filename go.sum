@@ -2,10 +2,10 @@ buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-202608252041
 buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20260825204119-511051f7f437.2/go.mod h1:TCt1lluMFnctISJXvkIQ4x3ABrPuUKCWKyjKdkJNBpw=
 github.com/google/go-cmp v0.7.0 h1:wk8382ETsv4JYUZwIsn6YpYiWiBsYLSJiTsyBybVuN8=
 github.com/google/go-cmp v0.7.0/go.mod h1:pXiqmnSA92OHEEa9HXL2W4E7lf9JzCmGVUdgjX3N/iU=
-github.com/the-protobuf-project/mcp v1.7.8 h1:tglZPVja0ROz4cYn5V3d1cDqNW2VFGBWEMb6DlKl4xo=
-github.com/the-protobuf-project/mcp v1.7.8/go.mod h1:CwfAoUk0g0dZ3w/QnKVfpWaSnX20/mP5ykSyrBpeqRU=
-github.com/the-protobuf-project/protokit v1.4.1 h1:BcdChYsNu/6L60TRVMzlCPlqbece5k5ixwtna8cx6lQ=
-github.com/the-protobuf-project/protokit v1.4.1/go.mod h1:sHgcO7Z4/Lb0YLhr2jBqEdWKmc9+tbIwHNOdt37IfYM=
+github.com/the-protobuf-project/mcp v1.7.9 h1:q4bD9yf4znwQ/xqGoDH906vglWhLfTyC9pRlEJnVG9I=
+github.com/the-protobuf-project/mcp v1.7.9/go.mod h1:SceT9/ghLfVEdMFxafK/K2mG3CG7rWl58xq+BxTgYhs=
+github.com/the-protobuf-project/protokit v1.4.3 h1:a2NvhaH7AtZPgMvj0Ic878+TLPKq/BvilGiMvcEcVI8=
+github.com/the-protobuf-project/protokit v1.4.3/go.mod h1:sHgcO7Z4/Lb0YLhr2jBqEdWKmc9+tbIwHNOdt37IfYM=
 go.yaml.in/yaml/v3 v3.0.6 h1:zcDfvjXEqTQmpjniUBLc91xYJMB2c4QOFxEF/LCEckM=
 go.yaml.in/yaml/v3 v3.0.6/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
 google.golang.org/genproto/googleapis/api v0.0.0-20261118221215-c8830f628b3f h1:7CbYDSDM5xqpq8v2tNm+Q057COf1lvA0gorVk+304tY=
