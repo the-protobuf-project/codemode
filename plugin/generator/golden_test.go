@@ -4,6 +4,7 @@
 package generator
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -22,6 +23,17 @@ const exampleGen = "../../examples/library/gen"
 // generateLibrary runs the plugin over testdata/library.binpb, built with
 // `buf build examples/library/protobuf -o plugin/generator/testdata/library.binpb`.
 func generateLibrary(t *testing.T, param string) *pluginpb.CodeGeneratorResponse {
+	t.Helper()
+	res, err := tryGenerateLibrary(t, param)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return res
+}
+
+// tryGenerateLibrary is generateLibrary, returning a generation error instead
+// of failing the test.
+func tryGenerateLibrary(t *testing.T, param string) (*pluginpb.CodeGeneratorResponse, error) {
 	t.Helper()
 	data, err := os.ReadFile("testdata/library.binpb")
 	if err != nil {
@@ -60,13 +72,13 @@ func generateLibrary(t *testing.T, param string) *pluginpb.CodeGeneratorResponse
 	}
 	PluginVersion = "v0.1.0"
 	if err := Generate(gen, opts); err != nil {
-		t.Fatal(err)
+		return nil, err
 	}
 	res := gen.Response()
 	if res.GetError() != "" {
-		t.Fatal(res.GetError())
+		return nil, errors.New(res.GetError())
 	}
-	return res
+	return res, nil
 }
 
 func TestGoldenLibrary(t *testing.T) {

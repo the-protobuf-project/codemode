@@ -24,6 +24,7 @@ type ServiceOverride struct {
 
 // MethodOverride sets codemode.v1.method options from codemode.yaml.
 type MethodOverride struct {
+	Include  bool            `yaml:"include"` // with methods_default: exclude
 	Exclude  bool            `yaml:"exclude"`
 	Approval string          `yaml:"approval"` // required | none
 	Replay   string          `yaml:"replay"`   // log | reexecute
@@ -113,6 +114,9 @@ func (c *Config) checkOverrides(files []*protogen.File) error {
 	for name, o := range c.Methods {
 		if !known[name] {
 			errs = append(errs, fmt.Sprintf("methods: %s is not a method in the request", name))
+		}
+		if o.Include && o.Exclude {
+			errs = append(errs, fmt.Sprintf("methods: %s sets both include and exclude", name))
 		}
 		if _, ok := approvals[o.Approval]; o.Approval != "" && !ok {
 			errs = append(errs, fmt.Sprintf("methods: %s: approval %q is not required or none", name, o.Approval))

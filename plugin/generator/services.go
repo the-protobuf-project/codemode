@@ -54,6 +54,9 @@ func (cat *Catalog) addService(s *protogen.Service, f *protogen.File) error {
 			svc.Methods = append(svc.Methods, meth)
 		}
 	}
+	if len(svc.Methods) == 0 && cat.Config.optIn() {
+		return nil // nothing marked: no empty namespace in the sandbox
+	}
 	for _, m := range svc.Methods {
 		mo, _, _ := cat.methodOptions(m.Proto.Desc)
 		if err := cat.resolveRevert(svc, m, mo.GetRevert()); err != nil {
@@ -78,7 +81,7 @@ func (cat *Catalog) addService(s *protogen.Service, f *protogen.File) error {
 // what the AIP method kind implies.
 func (cat *Catalog) method(svc *Service, m *protogen.Method) (*Method, error) {
 	opts, tool, elicit := cat.methodOptions(m.Desc)
-	if opts.GetExclude() {
+	if opts.GetExclude() || !cat.selectsMethod(m.Desc, tool) {
 		return nil, nil
 	}
 	in, err := cat.typeRef(m.Input)

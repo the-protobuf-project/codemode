@@ -27,6 +27,7 @@ editors: add `# yaml-language-server: $schema=<path>` at the top.
 version: v1
 include: ["library.v1.*"]   # service full-name globs; default: all
 exclude: ["*.Internal*"]
+methods_default: include    # include: every method | exclude: only marked methods
 naming: lowerCamel          # lowerCamel: library.createBook | snake: library.create_book
 approval:
   destructive: require      # require | allow
@@ -59,6 +60,26 @@ APIs.
 
 `inline` puts every type and method in the description, so the model needs no
 lookups. It suits APIs of up to about 30 methods.
+
+## Exposing only some methods
+
+By default every method of a selected service is in the sandbox, and
+`exclude: true` hides one. To expose only the methods you pick, set
+`methods_default: exclude`. A method is then in the sandbox when it carries
+`(mcp.v1.tool)`, the marker `protoc-gen-mcp` reads with `tools=annotated` too,
+or is listed under `methods` with `include: true`:
+
+```yaml
+methods_default: exclude
+methods:
+  library.v1.LibraryService.ListBooks:
+    include: true            # for a proto you cannot annotate
+```
+
+A `codemode.v1.method` option does not mark a method by itself, and `exclude`
+still wins over a mark. A service left with no method is not in the sandbox. A
+revert must target a method in the sandbox; generation fails and names it
+otherwise.
 
 ## Overriding annotations
 
