@@ -1,6 +1,7 @@
 {
   "name": "@codemode-examples/library",
   "private": true,
+  "license": "Apache-2.0",
   "type": "module",
   "description": "LibraryService exposed through Code Mode: generated code, an in-memory server, and end-to-end tests.",
   "scripts": {
