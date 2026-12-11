@@ -3,7 +3,7 @@ module github.com/the-protobuf-project/codemode
 go 1.26.4
 
 require (
-	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20260825204119-511051f7f437.2
+	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.12-20261204210525-474a40234d2e.2
 	github.com/the-protobuf-project/mcp v1.7.9
 	github.com/the-protobuf-project/protokit v1.4.3
 	go.yaml.in/yaml/v3 v3.0.6
